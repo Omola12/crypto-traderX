@@ -1,0 +1,21 @@
+<h2>Login</h2>
+<input id="login-username" placeholder="Username"><br>
+<input id="login-password" type="password" placeholder="Password"><br>
+<button onclick="login()">Login</button>
+
+<script>
+function login() {
+    const user = localStorage.getItem(document.getElementById("login-username").value);
+
+    if(!user){ alert("User not found"); return; }
+
+    const data = JSON.parse(user);
+    if(data.password !== document.getElementById("login-password").value){
+        alert("Wrong password");
+        return;
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(data));
+    window.location.href = "dashboard.html";
+}
+</script>

@@ -1,0 +1,36 @@
+<h2>Deposit</h2>
+
+<p>Send funds to this wallet address:</p>
+<div id="wallet-address" style="font-size:18px; font-weight:bold;">
+    YOUR_WALLET_ADDRESS_HERE
+</div>
+
+<button onclick="copyWallet()">Copy Address</button>
+
+<h3>After sending, click below:</h3>
+<button onclick="simulateDeposit()">I Have Deposited</button>
+
+<p id="deposit-message"></p>
+
+<script>
+function copyWallet() {
+    const addr = document.getElementById("wallet-address").textContent;
+    navigator.clipboard.writeText(addr);
+    alert("Wallet address copied!");
+}
+
+function simulateDeposit() {
+    let user = JSON.parse(localStorage.getItem("currentUser"));
+    if(!user){ alert("Please login!"); return; }
+
+    user.balance += 100; // add fake amount
+    localStorage.setItem(user.username, JSON.stringify(user));
+    localStorage.setItem("currentUser", JSON.stringify(user));
+
+    document.getElementById("deposit-message").textContent =
+        "Deposit request submitted. $100 added to your demo balance.";
+}
+</script>
+<button onclick="copyWallet()">Deposit (Copy Wallet Address)</button>
+
+<p id="wallet-address">bc1qe3gc4ntavddxmumj8g6jkjdgfvyvul0w7sxckxucmz3d9348le4q729qu2</p>

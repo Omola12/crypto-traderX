@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+  <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <script>
+    // If user is NOT logged in, redirect to register page
+    if (!localStorage.getItem("loggedIn")) {
+        window.location.href = "register.html";
+    }
+  </script>
+
+</head>
+<body>
+  <!-- dashboard content here -->
+</body>
+</html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Dashboard</h1>
+</header>
+
+<div class="box">
+    <h2>Your Balance: $<span id="balance">0</span></h2>
+    <button onclick="addDemoFunds()">Deposit</button>
+    <button onclick="window.location.href='trade.html'">Withdraw</button>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Dashboard</h2>
+    <p>Your balance: <span id="balance">$0</span></p>
+
+    <a href="trade.html">Go to Trading</a>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Welcome to your Dashboard</h2>
+
+    <p><strong>Balance:</strong> $ <span id="balance">0</span></p>
+
+    <a class="btn" href="trade.html">Go to Trading Page</a>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<h2>Wallet</h2>
+<ul id="wallet"></ul>
+
+<h2>Order History</h2>
+<ul id="orders"></ul>
+<h2>Deposit</h2>
+
+<p>Your deposit wallet address:</p>
+<div id="wallet-address-box">
+  <strong id="wallet-address">bc1qe3gc4ntavddxmumj8g6jkjdgfvyvul0w7sxckxucmz3d9348le4q729qu2</strong>
+</div>
+
+<button onclick="copyAddress()">Copy Address</button>
+
+<br><br>
+
+<input id="deposit-amount" type="number" placeholder="Amount to simulate">
+<button onclick="simulateDeposit()">I have deposited</button>
+
+<p id="deposit-msg"></p>
+<h2>Welcome, <span id="username"></span></h2>
+<p>Your Balance: $<span id="balance"></span></p>
+
+<a href="deposit.html">Deposit</a> |
+<a href="trade.html">Trade</a> |
+<a href="logout.html">Logout</a>
+
+<script>
+let user = JSON.parse(localStorage.getItem("currentUser"));
+if(!user){ window.location.href = "login.html"; }
+
+document.getElementById("username").textContent = user.username;
+document.getElementById("balance").textContent = user.balance;
+</script>
+<script>
+  const user = localStorage.getItem("user");
+  if (!user) {
+    window.location.href = "register.html";
+  }
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - CryptoTradeX Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CryptoTradeX Dashboard</h1>
+</header>
+
+<!-- Navigation Menu -->
+<nav class="nav-menu">
+    <ul>
+        <li><a href="#home" onclick="showSection('home')">Home</a></li>
+        <li><a href="#take" onclick="showSection('take')">Take</a></li>
+        <li><a href="#transfer" onclick="showSection('transfer')">Internal Transfer</a></li>
+        <li><a href="#account" onclick="showSection('account')">My Account</a></li>
+    </ul>
+</nav>
+
+<!-- Sections -->
+<div id="home" class="section"> 
+    <h2>Home</h2>
+    <p>Welcome to your dashboard! Your balance and coins are displayed here.</p>
+</div>
+
+<div id="take" class="section" style="display:none;">
+    <h2>Take</h2>
+    <p>Simulated deposit or adding demo funds goes here.</p>
+    <button onclick="addDemoFunds()">Deposit $100</button>
+</div>
+
+<div id="transfer" class="section" style="display:none;">
+    <h2>Internal Transfer</h2>
+    <p>Send demo funds between users here (simulation).</p>
+    <input type="text" id="transfer-user" placeholder="Enter username">
+    <input type="number" id="transfer-amount" placeholder="Amount">
+    <button onclick="simulateTransfer()">Send</button>
+</div>
+
+<div id="account" class="section" style="display:none;">
+    <h2>My Account</h2>
+    <p>View account info and settings here.</p>
+    <div id="take" class="section" style="display:none;">
+    <h2>Take</h2>
+    <p>Click the button below to deposit demo funds to your wallet:</p>
+    
+    <!-- Your wallet address displayed -->
+    <p>Your Wallet Address: <strong id="wallet-address">0xDEMO123ABC456</strong></p>
+    
+    <!-- Deposit button -->
+    <button onclick="simulateDeposit()">Deposit $100</button>
+    
+    <!-- Confirmation message -->
+    <p id="deposit-message"></p>
+</div>

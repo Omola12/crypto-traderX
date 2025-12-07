@@ -1,0 +1,59 @@
+<script>
+  // If user is already logged in, skip register and go to dashboard
+  if(localStorage.getItem('loggedInUser')){
+    window.location.href = "dashboard.html";
+  } else {
+    window.location.href = "register.html";
+  }
+</script>
+<html>
+<head>
+    <title>CryptoTradeX</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CryptoTradeX</h1>
+    <a href="dashboard.html">Enter Dashboard</a>
+</header>
+
+<main>
+    <h2>Next-Gen Crypto Trading</h2>
+    <p>Trade BTC, ETH, and USDT with real-time charts.</p>
+    <button onclick="window.location.href='dashboard.html'">Start Trading</button>
+</main>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trading  - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Welcome to Trading </h2>
+        <input type="text" id="username" placeholder="Enter username">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Trading Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Trading Platform</h1>
+        <p>Trading Platform.</p>
+        <a class="btn" href="dashboard.html">Enter Dashboard</a>
+    </div>
+</body>
+</html>
